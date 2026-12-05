@@ -1,33 +1,57 @@
 
-public class Meta
+using System;
+using System.Text;
+
+public abstract class Meta
 {
     private string _nome;
     private string _descricao;
-    private string _pontos;
+    private int _pontos;
 
-    public Meta(string nome, string descricao, string pontos)
+    public Meta(string nome, string descricao, int pontos)
     {
         _nome = nome;
         _descricao = descricao;
         _pontos = pontos;
     }
 
-    public virtual void RegistrarEvento()
+    public string Nome
     {
+        get { return _nome; }
     }
 
-    public virtual bool EstaConcluida()
+    public string Descricao
     {
-        return false;
+        get { return _descricao; }
     }
+
+    public int Pontos
+    {
+        get { return _pontos; }
+    }
+
+    public abstract int RegistrarEvento();
+
+    public abstract bool EstaConcluida();
 
     public virtual string ObterDetalhesEmTexto()
     {
-        return string.Empty;
+        return $"{_nome} - {_descricao} - {_pontos} pontos";
     }
 
-    public virtual string ObterRepresentacaoEmTexto()
+    public abstract string ObterRepresentacaoEmTexto();
+
+    protected static string Codificar(string texto)
     {
-        return string.Empty;
+        return Convert.ToBase64String(
+            Encoding.UTF8.GetBytes(texto)
+        );
+    }
+
+    public static string Decodificar(string texto)
+    {
+        return Encoding.UTF8.GetString(
+            Convert.FromBase64String(texto)
+        );
     }
 }
